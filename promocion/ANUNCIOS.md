@@ -22,9 +22,10 @@ Cuando alguien pega el enlace en WhatsApp o Facebook, sale sola una vista previa
 > ✅ lee el número sola
 > ✅ te dice cuánto llevas gastado y cuánto vas a pagar este mes
 > ✅ compara con la factura de Edesur, Edenorte o Edeeste
-> ✅ si te cobraron de más, te hace un informe PDF con las fotos para reclamar
+> ✅ si te cobraron de más, te lo dice
+> ⭐ con Pro (pago único de US$ 2.99), te hace un informe PDF con las fotos para reclamar
 >
-> 🆓 Gratis. Sin registrarte. Tus fotos se quedan en tu teléfono.
+> 🆓 Medir y comparar es gratis. Sin registrarte. Tus fotos se quedan en tu teléfono.
 > 👉 https://adolfosempre10-byte.github.io/mi-luz-rd/
 >
 > #RepúblicaDominicana #FacturaDeLuz #Edesur #Edenorte #Edeeste #AhorraEnergía
@@ -42,7 +43,7 @@ Cuando alguien pega el enlace en WhatsApp o Facebook, sale sola una vista previa
 | 4–10 | Se acerca al contador y le toma una foto con el celular | "Con Mi Luz RD le tomas una foto a tu contador y la app lee el número." |
 | 10–17 | Pantalla de la app: kWh del mes y "vas a pagar RD$…" | "Te dice cuánto llevas gastado y cuánto vas a pagar antes de que llegue la factura." |
 | 17–24 | Sube la factura y sale la comparación con la alerta | "Cuando llega la factura, la compara con tus fotos. Si te cobraron de más, te lo dice." |
-| 24–30 | Informe PDF y luego el código QR con la dirección | "Y te hace un informe con las fotos para reclamar. Gratis. Busca Mi Luz RD." |
+| 24–30 | Informe PDF y luego el código QR con la dirección | "Gratis para medir y comparar, y con Pro te hace el informe para reclamar. Busca Mi Luz RD." |
 
 ---
 
@@ -67,3 +68,4 @@ La misma imagen sirve para TikTok (versión historia) y para Google Ads.
 
 - La SIE cambia la tarifa **cada 3 meses** (la de ahora es para octubre–diciembre de 2026). Hay que actualizarla en la app en enero, abril, julio y octubre, o la cuenta del costo queda vieja.
 - La app no tiene servidor: aunque la usen miles de personas no cuesta nada y no hay datos de nadie guardados en internet.
+- No diga "todo gratis": el informe PDF para reclamar es Pro (de pago).

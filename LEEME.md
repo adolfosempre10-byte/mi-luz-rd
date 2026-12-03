@@ -30,7 +30,7 @@ Es un proyecto aparte: no tiene nada que ver con el sistema de gestión de S&M S
   las fechas, los kWh, el monto y las lecturas; tú revisas y corriges. En Android también se puede tocar "Compartir" en el PDF
   del correo y elegir Mi Luz RD. La app te dice si te cobraron más de lo que mediste, si el monto no cuadra con la tarifa,
   o si la lectura de la factura parece estimada.
-- **Informe PDF**: con un toque arma un PDF con tus datos (nombre, NIC, dirección), lo que debiste pagar según el contador,
+- **Informe PDF** (Pro): con un toque arma un PDF con tus datos (nombre, NIC, dirección), lo que debiste pagar según el contador,
   lo que cobró la distribuidora, la diferencia, el cálculo con la tarifa, la lista de fotos con fecha y hora, las fotos del
   contador y la factura. Sirve para llevarlo a la reclamación en la oficina de la distribuidora o a Protecom.
 - **Calculadora**: eliges dos fotos del contador (o escribes las lecturas), pones lo que te cobraron y te dice cuánto debías
@@ -42,6 +42,33 @@ Es un proyecto aparte: no tiene nada que ver con el sistema de gestión de S&M S
   repetidos, meses muy altos después de un mes muy bajo (lectura estimada y luego acumulada) y montos que no cuadran con la tarifa.
   Te dice el posible cobro de más y arma un informe PDF del historial.
 - Todo se guarda **en el teléfono**. En Ajustes puedes guardar una copia (archivo) para no perder las fotos si cambias de teléfono.
+
+## Versión Pro (pago con PayPal)
+
+Medir, estimar, comparar con la factura y "Mi factura calculada" son **gratis**.
+Los **informes PDF para reclamar** (de una factura, de la calculadora y del historial) son **Pro**: pago único de **US$ 2.99**
+(PayPal no cobra en pesos). Esos botones dicen "· Pro 🔒" y, sin Pro, abren la ventana de compra.
+El cliente paga con su cuenta PayPal o con tarjeta, sin cuenta. El dinero llega a su cuenta PayPal.
+
+**Pagos activos** con el botón "Comprar ahora" de PayPal, a la cuenta `adolfosempre10@gmail.com` (en `pro.js`, `paypalEmail`).
+El cliente toca "Pagar con PayPal o tarjeta", paga en la página de PayPal y vuelve a la app, que se desbloquea sola.
+El correo queda a la vista en el código publicado (PayPal también se lo muestra a quien paga).
+
+Ajustes recomendados en paypal.com (una sola vez):
+
+1. Que la cuenta sea **Business** (o permita recibir pagos por ventas) y esté **verificada**.
+2. **Configuración → Pagos en el sitio web → Preferencias del sitio web → Regreso automático: Activado**, con la dirección
+   `https://adolfosempre10-byte.github.io/mi-luz-rd/`. Así PayPal regresa solo a la app después de pagar.
+   Actívele también **Transferencia de datos de pago (PDT)**: así la app guarda el número de transacción como comprobante.
+3. Haga un pago de prueba desde otra cuenta o tarjeta y luego devuélvalo desde PayPal.
+
+Opcional, más moderno: si crea una app en **developer.paypal.com** (Apps & Credentials → Live) y pone su **Client ID** en `paypalClientId`,
+la app usa los botones nuevos de PayPal dentro de la misma pantalla en vez de ir a la página de PayPal. Nunca ponga el "Secret".
+
+Cómo funciona: la app no tiene servidor, así que la compra se guarda en el teléfono (con el número de comprobante de PayPal, visible en Ajustes)
+y va dentro de la copia de seguridad. Si alguien cambia de teléfono sin copia, busque su pago en PayPal por el comprobante o el correo y,
+si hace falta, devuélvale el dinero desde PayPal. Una persona con conocimientos técnicos podría saltarse el pago en su propio teléfono;
+para un precio tan bajo no vale la pena montar un servidor.
 
 ## Probarla en la computadora
 
@@ -68,6 +95,7 @@ la dirección que aparece en la ventana negra (algo como `http://192.168.1.20:80
 - `index.html`, `styles.css`, `app.js`: la app.
 - `sw.js`, `manifest.json`, `icons/`: para instalarla y que funcione sin internet.
 - `informe.js`: leer la factura, informe PDF y calculadora.
+- `pro.js`: versión Pro y pago con PayPal (aquí van el correo de PayPal, el precio y, opcional, el Client ID).
 - `historial.js`: botón de la Oficina Virtual con el NIC, revisión del historial de facturas e informe PDF del historial.
 - `vendor/`: el lector de números (Tesseract.js, Apache 2.0), el lector de PDF (pdf.js, Apache 2.0) y el creador de PDF (jsPDF, MIT).
 - `servidor.js`, `Abrir-Mi-Luz.bat`: para abrirla desde la computadora.
