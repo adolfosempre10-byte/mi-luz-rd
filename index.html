@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi Luz RD</title>
-<meta name="description" content="App gratis para verificar tu factura de luz en República Dominicana: fotos del contador, estimado del mes, comparación con la factura de Edesur, Edenorte o Edeeste e informe PDF para reclamar.">
+<meta name="description" content="App para verificar tu factura de luz en República Dominicana: fotos del contador, estimado del mes y comparación con la factura de Edesur, Edenorte o Edeeste, gratis. Informe PDF para reclamar en la versión Pro.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_DO">
 <meta property="og:site_name" content="Mi Luz RD">
 <meta property="og:title" content="Mi Luz RD: verifica tu factura de luz con fotos de tu contador">
-<meta property="og:description" content="Gratis y sin registrarte. Sabe cuánto vas a pagar, compara con la factura de tu distribuidora y saca un informe PDF para reclamar.">
+<meta property="og:description" content="Gratis y sin registrarte: sabe cuánto vas a pagar y compara con la factura de tu distribuidora. Con Pro, saca un informe PDF para reclamar.">
 <meta property="og:url" content="https://adolfosempre10-byte.github.io/mi-luz-rd/">
 <meta property="og:image" content="https://adolfosempre10-byte.github.io/mi-luz-rd/icons/vista-previa.png">
 <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@
         <li>Cuando llega la factura, la subes (foto, PDF o correo) y la app <b>la compara con tus fotos</b>.</li>
         <li>Si te cobraron de más, te hace un <b>informe PDF con las fotos</b> para reclamar en la distribuidora o en Protecom.</li>
       </ol>
-      <p class="hint">Es gratis, no pide registrarte y tus fotos se quedan en tu teléfono. No pertenece a ninguna distribuidora ni al gobierno.</p>
+      <p class="hint">Medir, estimar y comparar es gratis. El informe PDF para reclamar es <b>Pro</b> (pago único). No pide registrarte y tus fotos se quedan en tu teléfono. No pertenece a ninguna distribuidora ni al gobierno.</p>
       <button class="primary" id="btnWelcomeOk" type="button">Entendido, empezar</button>
     </div>
     <div class="period-nav">
@@ -116,11 +116,18 @@
       </div>
       <div id="c_diff"></div>
     </div>
-    <button class="big" id="btnCalcPdf">📄 Hacer informe PDF con las fotos</button>
+    <button class="big" data-pro id="btnCalcPdf">📄 Hacer informe PDF con las fotos</button>
   </section>
 
   <!-- AJUSTES -->
   <section id="v-ajustes" class="view">
+    <div class="card pro-card">
+      <h3>⭐ Mi Luz RD Pro</h3>
+      <p id="proCardStatus"></p>
+      <button class="primary" id="btnProCard" type="button">⭐ Comprar Pro</button>
+      <p class="hint">¿Cambiaste de teléfono? La compra va dentro de la copia de seguridad: guárdala abajo y recupérala en el teléfono nuevo.</p>
+    </div>
+
     <div class="card">
       <h3>Mis datos (salen en el informe PDF)</h3>
       <label>Nombre del titular<input id="ownerName" type="text" autocomplete="name"></label>
@@ -170,8 +177,8 @@
 
     <div class="card">
       <h3>Acerca de Mi Luz RD</h3>
-      <p class="hint">App gratis e independiente para verificar el consumo y la factura de luz en República Dominicana. No pertenece a Edesur, Edenorte, Edeeste ni a la SIE. Las cuentas son una ayuda: la reclamación oficial se hace en la distribuidora o en Protecom.</p>
-      <p class="hint">Privacidad: tus fotos, lecturas y facturas se guardan solo en este teléfono. La app no las envía a ningún lado.</p>
+      <p class="hint">App independiente para verificar el consumo y la factura de luz en República Dominicana. No pertenece a Edesur, Edenorte, Edeeste ni a la SIE. Las cuentas son una ayuda: la reclamación oficial se hace en la distribuidora o en Protecom.</p>
+      <p class="hint">Privacidad: tus fotos, lecturas y facturas se guardan solo en este teléfono. La app no las envía a ningún lado. Si compras Pro, el pago lo hace PayPal; la app solo guarda el número de comprobante.</p>
       <button class="secondary" id="btnShowWelcome" type="button">❓ ¿Para qué sirve?</button>
       <button class="primary" id="btnShareApp" type="button">📤 Compartir la app con familia y amigos</button>
     </div>
@@ -267,11 +274,36 @@
   </form>
 </dialog>
 
+<!-- Diálogo: comprar Pro -->
+<dialog id="dlgPro">
+  <div id="proBuy">
+    <h2>⭐ Mi Luz RD Pro</h2>
+    <p>Saca el <b>informe PDF para reclamar</b> con tus fotos del contador, la factura y el cálculo con la tarifa oficial. Llévalo a la distribuidora o a Protecom.</p>
+    <ul class="pro-list">
+      <li>📄 Informe de cada factura</li>
+      <li>🧮 Informe de la calculadora</li>
+      <li>📊 Informe del historial de facturas</li>
+    </ul>
+    <p class="pro-price"><b id="proPrice"></b> <span class="hint">pago único, para siempre</span></p>
+    <p class="hint">Pagas con PayPal o con tarjeta de crédito o débito (no hace falta cuenta de PayPal).</p>
+    <div id="paypalButtons"></div>
+    <p id="proStatus" class="status"></p>
+    <div id="proHelp" hidden><button class="secondary" id="btnProHelp" type="button">💬 ¿Problemas para pagar? Escríbenos</button></div>
+  </div>
+  <div id="proDone" hidden>
+    <h2>✅ ¡Gracias por tu compra!</h2>
+    <p>Ya tienes Mi Luz RD Pro. Vuelve a tocar el botón del informe para sacarlo.</p>
+    <p class="hint">Haz una copia de seguridad en Ajustes: así no pierdes la compra si cambias de teléfono.</p>
+  </div>
+  <button class="secondary" id="btnProClose" type="button">Cerrar</button>
+</dialog>
+
 <script src="vendor/tesseract.min.js" defer></script>
 <script src="vendor/jspdf.umd.min.js" defer></script>
 <script src="vendor/pdfjs/pdf.min.js" defer></script>
 <script src="app.js" defer></script>
 <script src="informe.js" defer></script>
 <script src="historial.js" defer></script>
+<script src="pro.js" defer></script>
 </body>
 </html>

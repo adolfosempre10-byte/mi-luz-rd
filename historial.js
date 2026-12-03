@@ -160,13 +160,14 @@ function renderHistory() {
   el.innerHTML = `<div class="card"><h3>📊 Revisión del historial</h3>${head}
     <p class="hint">${h.rows.length} facturas · ${fmtN(h.totalKwh)} kWh · ${fmtRD(h.totalAmount)} cobrados · lo normal en su casa: ${fmtN(h.medPerDay, 1)} kWh por día. Toque un mes para ver el detalle.</p>
     ${list}
-    <button class="primary" id="btnHistPdf">📄 Informe PDF del historial</button>
+    <button class="primary" data-pro id="btnHistPdf">📄 Informe PDF del historial</button>
     <p class="hint">Las facturas sin lecturas (anterior y actual) se revisan menos. Anótelas siempre que la factura las traiga.</p></div>`;
   $('#btnHistPdf').addEventListener('click', historyPdf);
 }
 
 // ---------- Informe PDF del historial ----------
 async function historyPdf() {
+  if (!(await requirePro())) return;
   const btn = $('#btnHistPdf');
   btn.disabled = true; btn.textContent = '⏳ Preparando…';
   try {

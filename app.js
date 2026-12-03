@@ -381,7 +381,7 @@ function renderBills() {
       <button class="secondary" data-edit-bill="${b.id}">Editar</button></div>
       <div class="cmp">${rows.join('')}</div>${msgs.join('')}
       <div class="row2">
-        <button class="primary" data-report-bill="${b.id}" ${mine == null ? 'disabled' : ''}>📄 Informe PDF</button>
+        <button class="primary" data-pro data-report-bill="${b.id}" ${mine == null ? 'disabled' : ''}>📄 Informe PDF</button>
         ${b.attachment ? `<button class="secondary" data-view-bill="${b.id}">📎 Ver factura</button>` : ''}
       </div></div>`;
   }).join('');
@@ -831,6 +831,7 @@ function bindBillDialog() {
       setTimeout(() => URL.revokeObjectURL(url), 120000);
     }
     if (ds.reportBill) {
+      if (!(await requirePro())) return;
       const old = btn.textContent; btn.disabled = true; btn.textContent = '⏳ Preparando…';
       try { await reportForBill(state.bills.find((b) => b.id === ds.reportBill)); }
       catch (err) { console.error(err); alert('No se pudo hacer el PDF: ' + err.message); }
@@ -845,7 +846,7 @@ function showView(name) {
   document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
   window.scrollTo(0, 0);
 }
-function renderAll() { renderHome(); renderReadings(); renderBills(); renderSettings(); if (typeof renderCalc === 'function') renderCalc(); if (typeof renderHistory === 'function') renderHistory(); }
+function renderAll() { renderHome(); renderReadings(); renderBills(); renderSettings(); if (typeof renderCalc === 'function') renderCalc(); if (typeof renderHistory === 'function') renderHistory(); if (typeof renderPro === 'function') renderPro(); }
 
 // ---------- Inicio de la app ----------
 let deferredInstall = null;

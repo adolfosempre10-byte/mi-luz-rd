@@ -574,6 +574,7 @@ function renderCalc() {
 async function calcPdf() {
   const a = calcPoint('start'), b = calcPoint('end');
   if (!a || !b) return;
+  if (!(await requirePro())) return;
   const amount = parseNum($('#c_billAmount').value), kwh = parseNum($('#c_billKwh').value);
   const billed = isNaN(amount) ? null : { amount, kwh: isNaN(kwh) ? null : kwh, prev: null, curr: null };
   const btn = $('#btnCalcPdf'); btn.disabled = true; btn.textContent = '⏳ Preparando el PDF…';
@@ -615,5 +616,6 @@ function initInforme() {
   initBillImport();
   initCalc();
   if (typeof initHistorial === 'function') initHistorial();
+  if (typeof initPro === 'function') initPro();
   checkSharedFile();
 }

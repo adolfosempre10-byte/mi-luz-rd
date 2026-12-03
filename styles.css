@@ -196,3 +196,12 @@ dialog h2 { margin: 0 0 6px; font-size: 1.15rem; }
 .hist-row .hv { text-align: right; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .hist-row .hv small { color: var(--muted); }
 details.card > summary { cursor: pointer; padding: 2px 0; }
+
+/* ---------- Pro ---------- */
+.no-pro [data-pro]::after { content: " · Pro 🔒"; font-size: .8em; opacity: .85; }
+.pro-card { border-color: var(--accent); }
+.pro-list { margin: 8px 0; padding-left: 0; list-style: none; }
+.pro-list li { margin: 4px 0; }
+.pro-price { font-size: 1.3rem; margin: 10px 0 4px; }
+#paypalButtons { margin: 12px 0 4px; min-height: 10px; }
+#dlgPro > button { width: 100%; margin-top: 8px; }
