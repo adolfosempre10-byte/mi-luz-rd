@@ -50,15 +50,20 @@ Los **informes PDF para reclamar** (de una factura, de la calculadora y del hist
 (PayPal no cobra en pesos). Esos botones dicen "· Pro 🔒" y, sin Pro, abren la ventana de compra.
 El cliente paga con su cuenta PayPal o con tarjeta, sin cuenta. El dinero llega a su cuenta PayPal.
 
-**Para activar los pagos** (una sola vez):
+**Pagos activos** con el botón "Comprar ahora" de PayPal, a la cuenta `adolfosempre10@gmail.com` (en `pro.js`, `paypalEmail`).
+El cliente toca "Pagar con PayPal o tarjeta", paga en la página de PayPal y vuelve a la app, que se desbloquea sola.
+El correo queda a la vista en el código publicado (PayPal también se lo muestra a quien paga).
 
-1. Abra una cuenta **PayPal Business** (paypal.com → Empresas). Se puede desde República Dominicana.
-2. Entre a **developer.paypal.com** con esa cuenta → **Apps & Credentials** → arriba elija **Live** → **Create App**.
-3. Copie el **Client ID** (el largo que empieza con `A…`). **No** copie el "Secret": ese nunca va en la app.
-4. Péguelo en `pro.js`, en `paypalClientId: ''`. Ahí mismo puede cambiar el precio y poner su WhatsApp para ayudar a quien tenga problemas al pagar.
-5. Publique los cambios (commit y push).
+Ajustes recomendados en paypal.com (una sola vez):
 
-Para probar sin cobrar de verdad, use el Client ID de **Sandbox** y una cuenta de prueba de developer.paypal.com. Luego cámbielo por el de Live.
+1. Que la cuenta sea **Business** (o permita recibir pagos por ventas) y esté **verificada**.
+2. **Configuración → Pagos en el sitio web → Preferencias del sitio web → Regreso automático: Activado**, con la dirección
+   `https://adolfosempre10-byte.github.io/mi-luz-rd/`. Así PayPal regresa solo a la app después de pagar.
+   Actívele también **Transferencia de datos de pago (PDT)**: así la app guarda el número de transacción como comprobante.
+3. Haga un pago de prueba desde otra cuenta o tarjeta y luego devuélvalo desde PayPal.
+
+Opcional, más moderno: si crea una app en **developer.paypal.com** (Apps & Credentials → Live) y pone su **Client ID** en `paypalClientId`,
+la app usa los botones nuevos de PayPal dentro de la misma pantalla en vez de ir a la página de PayPal. Nunca ponga el "Secret".
 
 Cómo funciona: la app no tiene servidor, así que la compra se guarda en el teléfono (con el número de comprobante de PayPal, visible en Ajustes)
 y va dentro de la copia de seguridad. Si alguien cambia de teléfono sin copia, busque su pago en PayPal por el comprobante o el correo y,
@@ -90,7 +95,7 @@ la dirección que aparece en la ventana negra (algo como `http://192.168.1.20:80
 - `index.html`, `styles.css`, `app.js`: la app.
 - `sw.js`, `manifest.json`, `icons/`: para instalarla y que funcione sin internet.
 - `informe.js`: leer la factura, informe PDF y calculadora.
-- `pro.js`: versión Pro y pago con PayPal (aquí va el Client ID y el precio).
+- `pro.js`: versión Pro y pago con PayPal (aquí van el correo de PayPal, el precio y, opcional, el Client ID).
 - `historial.js`: botón de la Oficina Virtual con el NIC, revisión del historial de facturas e informe PDF del historial.
 - `vendor/`: el lector de números (Tesseract.js, Apache 2.0), el lector de PDF (pdf.js, Apache 2.0) y el creador de PDF (jsPDF, MIT).
 - `servidor.js`, `Abrir-Mi-Luz.bat`: para abrirla desde la computadora.

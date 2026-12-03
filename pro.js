@@ -9,6 +9,9 @@ const PRO_CONFIG = {
   // Client ID "Live" de su app en developer.paypal.com (Apps & Credentials → Live). Es público: se puede poner aquí.
   // Mientras esté vacío, la app explica que los pagos todavía no están activos.
   paypalClientId: '',
+  // Si no hay Client ID, se usa el botón clásico "Comprar ahora" de PayPal, que solo necesita el correo de la cuenta que recibe el dinero.
+  paypalEmail: 'adolfosempre10@gmail.com',
+  appUrl: 'https://adolfosempre10-byte.github.io/mi-luz-rd/',
   precio: '2.99',  // PayPal no cobra en pesos dominicanos: el precio va en dólares.
   moneda: 'USD',
   // Opcional: su número de WhatsApp con código de país, solo dígitos (ej. '18095551234'), para ayudar a quien tenga problemas al pagar.
@@ -57,8 +60,16 @@ async function openProDialog() {
   if (!d.open) d.showModal();
   if (isPro()) return;
   const st = $('#proStatus');
-  if (!PRO_CONFIG.paypalClientId) { st.textContent = 'Los pagos todavía no están activos. Vuelve a intentarlo más adelante.'; return; }
   if (!navigator.onLine) { st.textContent = 'Necesitas internet para pagar. Conéctate y vuelve a abrir esta ventana.'; return; }
+  if (!PRO_CONFIG.paypalClientId) {
+    if (!PRO_CONFIG.paypalEmail) { st.textContent = 'Los pagos todavía no están activos. Vuelve a intentarlo más adelante.'; return; }
+    if (!paypalRendered) {
+      $('#paypalButtons').innerHTML = '<button class="paypal-btn" id="btnPaypalClassic" type="button">Pagar con <b>PayPal</b> o tarjeta</button>';
+      $('#btnPaypalClassic').addEventListener('click', payClassic);
+      paypalRendered = true;
+    }
+    return;
+  }
   if (paypalRendered) return;
   st.textContent = '⏳ Abriendo PayPal…';
   try {
@@ -88,6 +99,39 @@ async function openProDialog() {
   }
 }
 
+// ---------- Botón clásico "Comprar ahora" (solo con el correo de PayPal) ----------
+// Antes de ir a PayPal se guarda un código al azar; PayPal devuelve a la app con ese código y la app se desbloquea.
+async function payClassic() {
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join('');
+  state.settings.proPending = { nonce, date: Date.now() };
+  await saveSettings();
+  const back = new URL(PRO_CONFIG.appUrl, location.href);
+  const fields = {
+    cmd: '_xclick', business: PRO_CONFIG.paypalEmail, item_name: 'Mi Luz RD Pro (pago único)', item_number: 'MILUZ-PRO',
+    amount: PRO_CONFIG.precio, currency_code: PRO_CONFIG.moneda, no_shipping: '1', no_note: '1', lc: 'es', charset: 'utf-8',
+    rm: '1', return: `${back.origin}${back.pathname}?pro=${nonce}`, cancel_return: `${back.origin}${back.pathname}?pro=cancelado`,
+  };
+  const f = document.createElement('form');
+  f.method = 'POST'; f.action = 'https://www.paypal.com/cgi-bin/webscr';
+  for (const [k, v] of Object.entries(fields)) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i); }
+  document.body.appendChild(f);
+  $('#proStatus').textContent = '⏳ Abriendo PayPal…';
+  f.submit();
+}
+
+async function checkPaypalReturn() {
+  const q = new URLSearchParams(location.search), v = q.get('pro');
+  if (!v) return;
+  history.replaceState(null, '', location.pathname);
+  const pend = state.settings.proPending;
+  if (v === 'cancelado') { openProDialog(); $('#proStatus').textContent = 'Pago cancelado. No se te cobró nada.'; return; }
+  if (pend && pend.nonce === v) {
+    delete state.settings.proPending;
+    await unlockPro({ id: q.get('tx') || q.get('txn_id') || ('PayPal ' + new Date().toLocaleDateString('es-DO')) });
+    openProDialog();
+  }
+}
+
 function renderPro() {
   const pro = isPro(), p = state.settings.pro;
   document.body.classList.toggle('no-pro', !pro);
@@ -107,4 +151,5 @@ function initPro() {
     window.open(`https://wa.me/${PRO_CONFIG.whatsapp}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
   });
   renderPro();
+  checkPaypalReturn();
 }
